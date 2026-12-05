@@ -14,16 +14,16 @@
       "localizedDescription": "아이폰이 붙은 Wi-Fi나 셀룰러를 개인용 핫스팟 없이 케이블이나 근처 무선으로 맥에서 써요. 맥에는 물꼬 메뉴바 앱이 필요해요.",
       "iconURL": "https://mulkko.d-t-it.com/apple-touch-icon.png",
       "tintColor": "#0B6E6E",
-      "version": "0.1",
+      "version": "0.2",
       "versionDate": "2026-12-05",
-      "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.1/Mulkko-0.1.ipa",
-      "size": 1731499,
+      "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.2/Mulkko-0.2.ipa",
+      "size": 1736920,
       "versions": [
         {
-          "version": "0.1",
+          "version": "0.2",
           "date": "2026-12-05",
-          "size": 1731499,
-          "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.1/Mulkko-0.1.ipa",
+          "size": 1736920,
+          "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.2/Mulkko-0.2.ipa",
           "minOSVersion": "17.0",
           "localizedDescription": ""
         }
