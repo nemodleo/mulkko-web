@@ -32,8 +32,8 @@
       "since": "6b65e26",
       "verified": {
         "date": "2026-12-05",
-        "what": "로컬 wrangler dev: / 200, /privacy 307→/privacy/, 없는 쪽 404(404.html), /download/mac·ios·Mulkko-0.1.ipa 302 → 릴리스 자산, _headers(nosniff·referrer·permissions) 붙음. 못 봄: 배포 전 — wrangler deployments·Builds 연결·curl https://mulkko.d-t-it.com(사용자 할 일 뒤)",
-        "result": "partial"
+        "what": "운영 주소 확인: / 200, /privacy/ 200, /download/mac 302 → mulkko-web 릴리스 v0.1 DMG, version.json·sidestore.json 응답",
+        "result": "ok"
       }
     },
     "seo": {
@@ -98,8 +98,8 @@
       "since": "6b65e26",
       "verified": {
         "date": "2026-12-05",
-        "what": "check_route.py mulkko@d-t-it.com → 550(아직 없는 주소, Email Routing 규칙은 사용자 할 일). 사이트·방침에 주소, 받는 언어 한국어·영어",
-        "result": "partial"
+        "what": "check_route mulkko@d-t-it.com → 250 (route1.mx.cloudflare.net)",
+        "result": "ok"
       }
     },
     "analytics": {
@@ -128,8 +128,8 @@
       "since": "6b65e26",
       "verified": {
         "date": "2026-12-05",
-        "what": "domains.json에 mulkko 줄 있음, check_dns --host mulkko.d-t-it.com ✗ 응답 없음(배포 전 — custom_domain이 첫 배포에서 만든다), 도메인 메일 레코드 안 바꿔 n/a",
-        "result": "partial"
+        "what": "dig mulkko.d-t-it.com → Cloudflare 프록시 IP 둘(104.21.81.59·172.67.157.44), HTTPS 200",
+        "result": "ok"
       }
     },
     "release": {
@@ -157,8 +157,8 @@
       "since": "6b65e26",
       "verified": {
         "date": "2026-12-05",
-        "what": "release.json(0.1, 크기·sha256)·version.json·sidestore.json 생성, 워커가 릴리스 자산으로 302. 못 봄: gh release·sync 워크플로 n/a(로컬 make release), curl 운영 version.json(배포 뒤), 앱 알림 n/a(앱 저장소)",
-        "result": "partial"
+        "what": "릴리스 v0.1 자산 DMG 8887820·ipa 1731499 로그인 없이 200, 사이트 넘김·피드가 같은 주소",
+        "result": "ok"
       }
     }
   },
