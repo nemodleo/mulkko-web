@@ -1,63 +1,177 @@
 {
   "_": "servicekit(~/.claude/skills/servicekit) 설정. 앱 쪽은 nemodleo/mulkko(비공개)의 servicekit.json",
-  "name": {"ko": "물꼬", "en": "Mulkko"},
+  "name": {
+    "ko": "물꼬",
+    "en": "Mulkko"
+  },
   "site": "https://mulkko.d-t-it.com/",
   "domain": "d-t-it.com",
   "host": "mulkko.d-t-it.com",
   "contact": "file:CONTACT",
-  "langs": ["ko"],
+  "langs": [
+    "ko"
+  ],
   "modules": {
     "deploy-cloudflare": {
       "worker": "mulkko",
       "domain": "mulkko.d-t-it.com",
-      "files": ["wrangler.jsonc", "worker/index.js", "worker/release.js", "package.json", "web/_headers"],
+      "files": [
+        "wrangler.jsonc",
+        "worker/index.js",
+        "worker/release.js",
+        "package.json",
+        "web/_headers"
+      ],
       "adapted": "Workers Builds: build `npm run build`(tools/build.py), deploy `npm run deploy`(wrangler + IndexNow). 워커는 /download/* 만 먼저 받아 같은 공개 저장소의 GitHub 릴리스 자산으로 302(지금 판은 build가 만드는 worker/release.js). 영상 Range 206 조각은 영상이 없어 뺌. custom_domain이라 DNS 레코드는 첫 배포가 만든다",
-      "skipped": [{"part": "Range 206", "why": "영상 없음"}],
-      "since": "6b65e26"
+      "skipped": [
+        {
+          "part": "Range 206",
+          "why": "영상 없음"
+        }
+      ],
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "로컬 wrangler dev: / 200, /privacy 307→/privacy/, 없는 쪽 404(404.html), /download/mac·ios·Mulkko-0.1.ipa 302 → 릴리스 자산, _headers(nosniff·referrer·permissions) 붙음. 못 봄: 배포 전 — wrangler deployments·Builds 연결·curl https://mulkko.d-t-it.com(사용자 할 일 뒤)",
+        "result": "partial"
+      }
     },
     "seo": {
-      "pages": {"ko": "/"},
+      "pages": {
+        "ko": "/"
+      },
       "default": "ko",
       "indexnow_key": "0a54a02e7f4e375710e8b9b820992f4b", "_key": "IndexNow 키는 공개(web/<키>.txt) servicekit:allow-secret",
-      "files": ["tools/build.py", "tools/indexnow.py", "src/index.html", "web/og.png"],
+      "files": [
+        "tools/build.py",
+        "tools/indexnow.py",
+        "src/index.html",
+        "web/og.png"
+      ],
       "adapted": "seo.py 대신 tools/build.py가 sitemap·robots를 쓰고 canonical·og는 틀에 직접. 한 언어라 hreflang 없음. og.png는 첫 화면 무대 끝 장면",
-      "skipped": [{"part": "modules/seo/seo.py", "why": "쪽이 둘뿐이라 build.py 안에서"}],
-      "check": ["python3 ~/.claude/skills/servicekit/modules/seo/indexnow.py mulkko.d-t-it.com 0a54a02e7f4e375710e8b9b820992f4b / /privacy/"],
-      "since": "6b65e26"
+      "skipped": [
+        {
+          "part": "modules/seo/seo.py",
+          "why": "쪽이 둘뿐이라 build.py 안에서"
+        }
+      ],
+      "check": [
+        "python3 ~/.claude/skills/servicekit/modules/seo/indexnow.py mulkko.d-t-it.com 0a54a02e7f4e375710e8b9b820992f4b / /privacy/"
+      ],
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "로컬: sitemap(/·/privacy/)·robots·canonical·og(og.png 1200×630)·IndexNow 키 파일 200, 한 언어라 hreflang n/a, SPA 아님 n/a. 못 봄: 운영 주소·IndexNow 보내기·Search Console(배포 뒤)",
+        "result": "partial"
+      }
     },
     "privacy": {
-      "files": ["src/privacy.html"],
+      "files": [
+        "src/privacy.html"
+      ],
       "adapted": "한국어 한 판, 공적인 글이라 -다체. 앱 저장소엔 PRIVACY.md를 두지 않고 이 쪽을 가리킨다(두 벌이 어긋나지 않게). 앱은 아무것도 보내지 않음 — 오류·사용 통계·새 버전 확인 절은 그 기능을 붙일 때 더한다",
-      "skipped": [{"part": "선택적 오류·사용 통계 절·새 버전 확인 절", "why": "앱에 아직 없음"}, {"part": "서버가 있을 때 절", "why": "계정·서버 저장 없음(연락 메일만)"}],
-      "since": "6b65e26"
+      "skipped": [
+        {
+          "part": "선택적 오류·사용 통계 절·새 버전 확인 절",
+          "why": "앱에 아직 없음"
+        },
+        {
+          "part": "서버가 있을 때 절",
+          "why": "계정·서버 저장 없음(연락 메일만)"
+        }
+      ],
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "채울 자리 grep 0, 바깥 호스트(jsDelivr·Google Fonts·Cloudflare 비컨·GitHub·SideStore 링크) 모두 방침 표에, SDK 없음, legal_check --only privacy 실패 0(보고: sitemaps.org 이름공간·indexnow 배포 쪽). 못 봄: 운영 주소 네트워크 탭, 앱 '정보' 창 링크 없음(앱에 정보 창 없음)",
+        "result": "partial"
+      }
     },
     "contact": {
-      "files": ["CONTACT", "tools/set_contact.sh", "src/index.html", "src/privacy.html"],
+      "files": [
+        "CONTACT",
+        "tools/set_contact.sh",
+        "src/index.html",
+        "src/privacy.html"
+      ],
       "adapted": "주소 기준은 이 저장소 CONTACT(앱 저장소가 비공개라 raw 주소로 못 읽음). 앱 DMG 안내문(앱 저장소 scripts/dmg/*.txt)의 주소는 set_contact로 같이 바꾸지 않으니 손으로",
-      "since": "6b65e26"
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "check_route.py mulkko@d-t-it.com → 550(아직 없는 주소, Email Routing 규칙은 사용자 할 일). 사이트·방침에 주소, 받는 언어 한국어·영어",
+        "result": "partial"
+      }
     },
     "analytics": {
-      "files": ["tools/build.py"],
+      "files": [
+        "tools/build.py"
+      ],
       "adapted": "웹만: Cloudflare Web Analytics 비컨을 빌드 환경 값 CF_BEACON_TOKEN이 있을 때만 넣음(대시보드 자동 삽입은 끔). 앱(맥·아이폰)은 Sentry·TelemetryDeck을 붙이지 않음",
-      "skipped": [{"part": "맥 앱 Reporting.swift(Sentry·TelemetryDeck)", "why": "앱이 보내는 것 없음을 유지 — 붙이려면 설정 화면(디자인 제안)·방침 절이 먼저"}],
-      "since": "6b65e26"
+      "skipped": [
+        {
+          "part": "맥 앱 Reporting.swift(Sentry·TelemetryDeck)",
+          "why": "앱이 보내는 것 없음을 유지 — 붙이려면 설정 화면(디자인 제안)·방침 절이 먼저"
+        }
+      ],
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "웹: 비컨은 CF_BEACON_TOKEN 있을 때만 빌드가 넣음(지금 빌드엔 없음 — grep으로 web/에 cloudflareinsights 0), 방침 표에 Cloudflare Web Analytics. 앱 신호 n/a(Reporting 안 붙임), Sentry n/a. 못 봄: 운영 주소 render_check(배포 뒤)",
+        "result": "partial"
+      }
     },
     "domain": {
-      "files": ["wrangler.jsonc"],
+      "files": [
+        "wrangler.jsonc"
+      ],
       "adapted": "d-t-it.com 메일 모드 receive 그대로(mulkko@ 는 Email Routing). 레코드는 Workers custom_domain이 만든다",
-      "since": "6b65e26"
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "domains.json에 mulkko 줄 있음, check_dns --host mulkko.d-t-it.com ✗ 응답 없음(배포 전 — custom_domain이 첫 배포에서 만든다), 도메인 메일 레코드 안 바꿔 n/a",
+        "result": "partial"
+      }
     },
     "release": {
       "app_repo": "nemodleo/mulkko",
       "asset_repo": "nemodleo/mulkko-web",
       "feed": "/version.json",
-      "files": ["release.json", "tools/build.py", "worker/index.js", "web/version.json", "web/sidestore.json"],
+      "files": [
+        "release.json",
+        "tools/build.py",
+        "worker/index.js",
+        "web/version.json",
+        "web/sidestore.json"
+      ],
       "adapted": "앱 저장소 make release가 release.json을 쓰고 사이트를 빌드, 설치 파일은 이 공개 저장소의 GitHub 릴리스 자산(gh release 명령은 출력만). Actions(notify-site·sync-release) 없이 로컬 한 번 — 앱 저장소가 비공개라 토큰을 쓰지 않으려고. SideStore 소스(sidestore.json)를 더함",
-      "skipped": [{"part": "workflows/notify-site.yml·sync-release.yml", "why": "로컬 make release가 같은 일(토큰·Actions 불필요)"}, {"part": "latest.py", "why": "release.json을 직접 읽음"}],
-      "since": "6b65e26"
+      "skipped": [
+        {
+          "part": "workflows/notify-site.yml·sync-release.yml",
+          "why": "로컬 make release가 같은 일(토큰·Actions 불필요)"
+        },
+        {
+          "part": "latest.py",
+          "why": "release.json을 직접 읽음"
+        }
+      ],
+      "since": "6b65e26",
+      "verified": {
+        "date": "2026-12-05",
+        "what": "release.json(0.1, 크기·sha256)·version.json·sidestore.json 생성, 워커가 릴리스 자산으로 302. 못 봄: gh release·sync 워크플로 n/a(로컬 make release), curl 운영 version.json(배포 뒤), 앱 알림 n/a(앱 저장소)",
+        "result": "partial"
+      }
     }
   },
-  "not_attached": {"mail": "보낼 메일 없음", "legal": "가입·결제 없음", "pwa": "설치 안내 쪽", "cron": "예약 작업 없음", "server": "서버 없음"},
+  "not_attached": {
+    "mail": "보낼 메일 없음",
+    "legal": "가입·결제 없음",
+    "pwa": "설치 안내 쪽",
+    "cron": "예약 작업 없음",
+    "server": "서버 없음",
+    "design": "보드·결정은 앱 저장소 ~/dev/mulkko docs/design(결정 101, 지금 버전 00-current-site)",
+    "mac-build": "앱 저장소에",
+    "repo": "작은 사이트 — npm 스크립트가 입구(build·dev·deploy)"
+  },
   "notes": [],
-  "servicekit_version": "6b65e26"
+  "servicekit_version": "d779342"
 }
