@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<title>물꼬 — 아이폰 인터넷을 맥에서</title>
+<meta name="description" content="아이폰이 붙은 Wi-Fi나 셀룰러를 개인용 핫스팟 없이 케이블이나 근처 무선으로 맥에서 써요. 무료, 맥 메뉴바 앱 + 아이폰 앱.">
+<link rel="canonical" href="https://mulkko.d-t-it.com/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="물꼬">
+<meta property="og:title" content="물꼬 — 아이폰의 인터넷을 핫스팟 없이 맥에서">
+<meta property="og:description" content="케이블을 꽂거나 가까이 두면 이어져요. 무료 맥 메뉴바 앱 + 아이폰 앱.">
+<meta property="og:url" content="https://mulkko.d-t-it.com/">
+<meta property="og:image" content="https://mulkko.d-t-it.com/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+{{ANALYTICS}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap">
+<style>
+/* 글꼴: Pretendard(jsDelivr)·IBM Plex Sans KR(Google Fonts), 둘 다 OFL. 직접 두기는 할 일 — 개인정보 방침에 두 곳을 적음 */
+@font-face{font-family:"Pretendard Variable";font-weight:400 700;font-display:swap;src:local("Pretendard Variable"),url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2")}
+:root{
+  --paper:#F2F2F7;--surface:#FFFFFF;--ink:#1C1C1E;--ink-2:#48484A;--ink-3:#636366;
+  --hair:rgba(60,60,67,.18);--idle:#AEAEB2;--wait:#8E8E93;
+  --flow:#0B6E6E;--flow-tint:#E2F1F0;--cell:#B45309;--cell-ink:#8F3F06;--cell-tint:#FFF1DE;
+  --on-ink:#FFFFFF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#111113;--surface:#1F1F22;--ink:#F2F2F7;--ink-2:#C7C7CC;--ink-3:#98989F;
+    --hair:rgba(235,235,245,.16);--idle:#5C5C61;--wait:#8E8E93;
+    --flow:#5ED6CB;--flow-tint:#12302E;--cell:#FFB547;--cell-ink:#FFC56E;--cell-tint:#3A2A12;--on-ink:#111113;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--flow);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+
+/* 머리 */
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:700;font-size:17px}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px var(--hair)}
+.nav{display:flex;gap:8px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink-2);padding:12px 8px;min-width:44px;text-align:center}
+@media (hover:hover){.nav a:hover{color:var(--ink)}}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:1fr 375px;gap:64px;align-items:center;padding:48px 0 96px}
+h1,h2,.step h3,summary,.brand{font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+h1{font-size:56px;line-height:1.3;letter-spacing:-0.02em;font-weight:700;margin:0;text-wrap:balance}
+.lead{font-size:20px;line-height:1.5;color:var(--ink-2);margin:20px 0 0;max-width:28em}
+.get{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.btn{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 24px;border-radius:16px;text-decoration:none}
+.btn b{font-size:17px;font-weight:700}
+.btn span{font-size:13px;line-height:1.4}
+.btn.main{background:var(--ink);color:var(--on-ink)}
+.btn.main span{color:var(--on-ink);opacity:.8}
+.btn.sub{box-shadow:inset 0 0 0 1px var(--hair);background:var(--surface)}
+.btn.sub span{color:var(--ink-3)}
+.btn:active{transform:scale(.97)}
+.btn{transition:transform 120ms cubic-bezier(0.23,1,0.32,1)}
+.fine{font-size:13px;color:var(--ink-3);margin-top:16px}
+.shot{display:block;width:375px;height:auto;border-radius:44px;box-shadow:0 0 0 1px var(--hair)}
+
+/* 절 */
+section{padding:96px 0;border-top:1px solid var(--hair)}
+.sec-head{display:grid;grid-template-columns:1fr 2fr;gap:64px;margin-bottom:48px}
+h2{font-size:40px;line-height:1.3;letter-spacing:-0.02em;font-weight:700;margin:0}
+.sec-head p{font-size:17px;color:var(--ink-2);margin:8px 0 0}
+.two{display:grid;grid-template-columns:1fr 375px;gap:64px;align-items:start}
+
+/* 등뼈: 앱의 길 그림 규칙 — 실선 = 지나는 길, 점선 = 기다림, 끊긴 자리에 이유 */
+.steps{list-style:none;margin:0;padding:0}
+.step{position:relative;display:grid;grid-template-columns:40px 1fr;gap:20px;padding-bottom:40px}
+.step:last-child{padding-bottom:0}
+.node{position:relative;z-index:1;width:40px;height:40px}
+.node svg{display:block}
+.node text{font:700 15px/1 "Pretendard Variable",Pretendard,-apple-system,sans-serif;fill:var(--ink)}
+.step::before{content:"";position:absolute;left:18px;top:44px;bottom:4px;width:4px;border-radius:2px;background:var(--flow)}
+.step:last-child::before{display:none}
+.step.wait::before{background:radial-gradient(circle,var(--wait) 1.6px,transparent 2px) 0 0/4px 12px repeat-y}
+.step.broken::before{background:var(--wait)}
+.step.broken,.step.wait{padding-bottom:88px}
+.chip{position:absolute;left:0;bottom:32px;z-index:2;font-size:13px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 0 0 8px var(--paper)}
+.step.broken .chip{background:var(--surface);color:var(--ink);box-shadow:0 0 0 8px var(--paper),inset 0 0 0 2px var(--wait)}
+.step.wait .chip{background:var(--surface);color:var(--ink-3);box-shadow:0 0 0 8px var(--paper),inset 0 0 0 1px var(--hair)}
+.step h3{font-size:20px;line-height:1.4;font-weight:600;margin:6px 0 0}
+.step p{font-size:17px;color:var(--ink-2);margin:8px 0 0;max-width:34em}
+.step .where{display:inline-block;font-size:15px;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair);border-radius:8px;padding:2px 8px;margin-top:8px}
+.step.opt .node circle{stroke:var(--idle)}
+.tag{font-size:13px;font-weight:600;color:var(--ink-3);margin-left:8px}
+.pop{display:block;width:302px;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--hair),0 12px 32px rgba(0,0,0,.10)}
+.crop{width:100%;max-width:375px;aspect-ratio:375/420;overflow:hidden;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--hair)}
+.crop img{display:block;width:100%;height:auto}
+.limit{position:relative;display:grid;grid-template-columns:40px 1fr;gap:20px;margin:48px 0 0;align-items:center}
+.limit .cut{position:relative;height:96px}
+.limit .cut::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:4px;border-radius:2px;background:linear-gradient(var(--wait),var(--wait)) top/4px 32% no-repeat,linear-gradient(var(--wait),var(--wait)) bottom/4px 32% no-repeat}
+.limit .cut span{position:absolute;left:12px;top:40px;width:16px;height:16px;border-radius:8px;box-shadow:inset 0 0 0 3px var(--wait)}
+.limit p{font-size:15px;color:var(--ink-2);margin:0;max-width:44em}
+.limit b{color:var(--ink)}
+.figcap{font-size:13px;color:var(--ink-2);margin-top:12px;max-width:302px}
+
+/* 자주 묻는 것 — 선 없음 */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+details{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;font-size:17px;font-weight:600;padding:20px 32px 20px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:28px;width:8px;height:8px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:32px}
+details p{font-size:15px;color:var(--ink-2);margin:0 0 20px}
+
+footer{border-top:1px solid var(--hair);padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink-3)}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.alt{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+
+
+/* 2판: 첫 화면 무대 */
+.hero2{padding:32px 0 80px}
+.h-text{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.h-side .lead{margin:0}
+.h-side .get{margin-top:24px}
+.stagewrap{margin-top:48px}
+.stage{display:block;width:100%;height:auto;overflow:visible}
+.stage-m{display:none}
+.dev{fill:#1C1C1E}
+.wall{fill:#DDE3E6}
+.mbar{fill:#F4F4F6}
+.mm{fill:#E5E5EA}
+@media (prefers-color-scheme: dark){.dev{stroke:#636366;stroke-width:1.5}}
+.base{fill:#C7C7CC}
+.notch{fill:#8E8E93}
+.popsh{fill:#FFFFFF;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.ln{fill:none;stroke:var(--flow);stroke-width:4;stroke-linecap:butt}
+.lkbg{fill:var(--paper);stroke:var(--flow);stroke-width:2}
+.lkg{fill:none;stroke:var(--flow);stroke-width:2;stroke-linecap:round}
+.lkd{fill:var(--flow)}
+.fl{fill:none;stroke:var(--paper);stroke-width:2;stroke-linecap:round;stroke-dasharray:0 .05;opacity:0}
+.wfill{fill:var(--flow)}
+.wg{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round}
+.wd{fill:var(--paper)}
+/* 움직임: 선이 그려짐(250ms, 앱과 같은 곡선) → 흐름 → 메뉴 막대 아이콘 켜짐 → 팝오버 */
+.go .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 250ms cubic-bezier(0.23,1,0.32,1) forwards}
+.go .d2{animation-delay:.3s}
+.go .lk{opacity:0;animation:fade 200ms ease forwards .6s}
+.go .fl{animation:flow 1.2s linear infinite,show 200ms ease forwards;animation-delay:.6s,.6s}
+.go .ic-on{opacity:0;animation:fade 200ms ease forwards .8s}
+.go .ic-off{opacity:1;animation:hide 200ms ease forwards .8s}
+.go .pop{opacity:0;animation:fade 200ms ease forwards 1s}
+.ic-off{opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flow{to{stroke-dashoffset:-.05}}
+@keyframes fade{to{opacity:1}}
+@keyframes hide{to{opacity:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes popin{to{opacity:1;transform:scale(1)}}
+/* 단계 등뼈: 스크롤로 그려짐 */
+.js .step::before{transform:scaleY(0);transform-origin:50% 0;transition:transform 250ms cubic-bezier(0.23,1,0.32,1)}
+.js .step.on::before{transform:scaleY(1)}
+.js .step .node circle{transition:stroke 200ms ease}
+.js .step:not(.on) .node circle{stroke:var(--idle)}
+.js .step .chip{opacity:0;transition:opacity 200ms ease 150ms}
+.js .step.on .chip{opacity:1}
+.steps{max-width:760px}
+.branch{display:block;margin-top:16px;max-width:100%;height:auto}
+.bl{fill:none;stroke:var(--flow);stroke-width:3}
+.bn{fill:var(--surface);stroke:var(--idle);stroke-width:2.6}
+.bn.on{stroke:var(--flow)}
+.bt{font:13px/1 "Pretendard Variable",Pretendard,-apple-system,sans-serif;fill:var(--ink-2);text-anchor:middle}
+@media (max-width: 860px){
+  .hero2{display:flex;flex-direction:column}
+  .h-text{display:contents}
+  .hero2 h1{order:1}
+  .stagewrap{order:2;margin:24px -20px 0}
+  .h-side{order:3;margin-top:24px}
+  .hero2 .fine{order:4}
+  .stage-d{display:none}.stage-m{display:block}
+}
+@media (prefers-reduced-motion: reduce){
+  .go .draw,.go .lk,.go .ic-on,.go .ic-off,.go .pop,.go .fl{animation:none}
+  .go .draw{stroke-dashoffset:0}.go .ic-off{opacity:0}.go .ic-on,.go .lk,.go .pop{opacity:1}
+  .go .fl{opacity:0}
+  .js .step::before{transform:none;transition:none}
+  .js .step:not(.on) .node circle{stroke:var(--flow)}
+  .js .step .chip{opacity:1;transition:none}
+}
+
+@media (max-width: 860px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding:24px 0 64px}
+  h1{font-size:40px}
+  .lead{font-size:17px}
+  .get{flex-direction:column}
+  .btn{width:100%}
+  .shot{width:280px;margin:0 auto;border-radius:33px}
+  section{padding:64px 0}
+  .sec-head{grid-template-columns:1fr;gap:8px;margin-bottom:32px}
+  h2{font-size:28px}
+  .two{grid-template-columns:minmax(0,1fr);gap:40px}
+  .two>*{min-width:0}
+  .faq{grid-template-columns:1fr}
+  .pop{width:100%;max-width:302px}
+}
+@media (max-width: 360px){h1{font-size:28px}}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon-64.png" alt="">물꼬</a>
+    <nav class="nav" aria-label="절"><a href="#mac">맥</a><a href="#iphone">아이폰</a><a href="#more-macs">다른 맥</a><a href="#faq">자주 묻는 것</a></nav>
+  </header>
+
+  <main>
+  <div class="hero2">
+    <div class="h-text">
+      <h1>아이폰의 인터넷을 핫스팟 없이 맥에서 써요</h1>
+      <div class="h-side">
+        <p class="lead">케이블을 꽂거나 가까이 두면 이어져요. 아이폰에서 공유를 켜면 맥에서는 누를 것이 없어요.</p>
+        <div class="get">
+          <a class="btn main" href="/download/mac"><b>맥용 내려받기</b><span class="num">{{VERSION}} · DMG {{DMG_SIZE}} · macOS {{MIN_MACOS}} 이상</span></a>
+          <a class="btn sub" href="#iphone"><b>아이폰에 설치하기</b><span>SideStore로 · iOS {{MIN_IOS}} 이상</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="stagewrap" id="stage">
+<svg class="stage stage-d" viewBox="0 0 960 470" role="img" aria-labelledby="sd-t"><title id="sd-t">아이폰이 받은 인터넷이 무선으로 맥북에 이어지고, 맥 메뉴 막대의 물꼬가 '인터넷 돼요'로 켜져요</title>
+<rect class="dev" x="300" y="30" width="640" height="413" rx="18.0"/>
+<defs><clipPath id="sd-ms"><rect x="310.0" y="40.0" width="620.0" height="393.0" rx="3.0"/></clipPath>
+<clipPath id="sd-po"><rect x="498.7" y="63.0" width="317.1" height="336.0" rx="12.6"/></clipPath></defs>
+<g clip-path="url(#sd-ms)">
+ <rect class="wall" x="310.0" y="40.0" width="620.0" height="393.0"/>
+ <rect class="mbar" x="310.0" y="40.0" width="620.0" height="18.0"/>
+ <image class="ic-off" href="/img/icon-off.png" x="650.2" y="42.0" width="14.0" height="14.0"/>
+ <image class="ic-on" href="/img/icon-wifi.png" x="650.2" y="42.0" width="14.0" height="14.0"/>
+ <g class="pop"><rect class="popsh" x="498.7" y="63.0" width="317.1" height="336.0" rx="12.6"/>
+ <image href="/img/mac-1b-one-phone-wireless.png" x="498.7" y="63.0" width="317.1" height="336.0" clip-path="url(#sd-po)"/></g>
+</g>
+<path class="base" d="M289 443 H951 v6 q0 8 -10 8 H299 q-10 0 -10 -8 Z"/><rect class="notch" x="570" y="443" width="100" height="4" rx="2"/>
+<defs><clipPath id="sd-ps"><rect x="25" y="175" width="130" height="277" rx="19"/></clipPath></defs>
+<rect class="dev" x="20" y="170" width="140" height="287" rx="24"/>
+<image href="/img/phone-1b-sharing-wireless.png" x="25" y="175" width="130" height="277" preserveAspectRatio="xMidYMid slice" clip-path="url(#sd-ps)"/>
+<!-- 길: 아이폰 → 맥(굵기 4, 반지름 41.5, 사선 40.7°) -->
+<path class="ln draw d2" pathLength="1" d="M160.0 330.0 A41.5 41.5 0 0 0 187.1 320.0 L272.9 246.0 A41.5 41.5 0 0 1 300.0 236.0"/>
+<path class="fl" pathLength="1" d="M160.0 330.0 A41.5 41.5 0 0 0 187.1 320.0 L272.9 246.0 A41.5 41.5 0 0 1 300.0 236.0"/>
+<g class="lk" transform="translate(230.0 283.0)"><rect x="-22" y="-15" width="44" height="30" rx="15" class="lkbg"/><path d="M-7 -5a9 9 0 0 0 0 10 M7 -5a9 9 0 0 1 0 10 M-11.5 -8.5a14.5 14.5 0 0 0 0 17 M11.5 -8.5a14.5 14.5 0 0 1 0 17" class="lkg"/><circle r="2.6" class="lkd"/></g>
+</svg>
+<svg class="stage stage-m" viewBox="0 20 390 330" role="img" aria-labelledby="sm-t"><title id="sm-t">아이폰이 받은 인터넷이 무선으로 맥북에 이어지고, 맥 메뉴 막대의 물꼬가 '인터넷 돼요'로 켜져요</title>
+<defs><clipPath id="sm-po"><rect x="202" y="64" width="181.2" height="192.0" rx="7"/></clipPath></defs>
+<g class="pop"><rect class="popsh" x="202" y="64" width="181.2" height="192.0" rx="7"/>
+<image href="/img/mac-1b-one-phone-wireless.png" x="202" y="64" width="181.2" height="192.0" clip-path="url(#sm-po)"/></g>
+<defs><clipPath id="sm-ps"><rect x="13" y="55" width="120" height="271" rx="18"/></clipPath></defs>
+<rect class="dev" x="8" y="50" width="130" height="281" rx="23"/>
+<image href="/img/phone-1b-sharing-wireless.png" x="13" y="55" width="120" height="271" preserveAspectRatio="xMidYMid slice" clip-path="url(#sm-ps)"/>
+<path class="ln draw d2" pathLength="1" d="M138.0 262.0 A16 16 0 0 0 152.4 252.9 L187.6 179.1 A16 16 0 0 1 202.0 170.0"/>
+<path class="fl" pathLength="1" d="M138.0 262.0 A16 16 0 0 0 152.4 252.9 L187.6 179.1 A16 16 0 0 1 202.0 170.0"/>
+<g class="lk" transform="translate(170.0 216.0)"><rect x="-22" y="-15" width="44" height="30" rx="15" class="lkbg"/><path d="M-7 -5a9 9 0 0 0 0 10 M7 -5a9 9 0 0 1 0 10 M-11.5 -8.5a14.5 14.5 0 0 0 0 17 M11.5 -8.5a14.5 14.5 0 0 1 0 17" class="lkg"/><circle r="2.6" class="lkd"/></g>
+</svg>
+    </div>
+    <p class="fine">무료 · Apple 공증을 받지 않은 앱이라 맥에서 처음 한 번 '그래도 열기'가 필요해요.</p>
+  </div>
+
+  <section id="mac">
+    <div class="sec-head"><h2>맥</h2><p>앱 하나와, 원하면 맥 전체를 아이폰으로 보내는 도우미가 들어 있어요. 아이폰 물꼬를 먼저 깔아 두면 3에서 바로 이어져요.</p></div>
+    <div class="two">
+      <ol class="steps">
+        <li class="step broken"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">1</text></svg></div>
+          <div><h3>물꼬를 응용 프로그램으로 옮겨요</h3><p>내려받은 DMG를 열고 물꼬를 옆의 Applications 폴더로 끌어 넣어요.</p></div>
+          <span class="chip">처음 한 번 막혀요</span></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">2</text></svg></div>
+          <div><h3>'그래도 열기'를 눌러요</h3><p>처음 열면 열 수 없다는 창이 떠요. '완료'로 닫고, 아래 자리의 '그래도 열기'를 누른 뒤 맥 암호로 확인해요. 다음부터는 바로 열려요.</p><span class="where">시스템 설정 › 개인정보 보호 및 보안 › 보안</span></div></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">3</text></svg></div>
+          <div><h3>아이폰의 6자리 코드를 넣어요</h3><p>메뉴 막대의 물꼬를 누르고, 아이폰 물꼬 첫 화면의 코드를 넣으면 선이 이어져요. 한 번만 하면 돼요.</p></div></li>
+        <li class="step opt"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--idle)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">4</text></svg></div>
+          <div><h3>맥 전체로 쓰기<span class="tag">고르기</span></h3><p>물꼬 메뉴의 '맥 전체 도우미 설치'를 누르면 깔 파일과 자리를 보여 주고 관리자 암호를 물어요. 없어도 시스템 프록시를 따르는 앱은 아이폰을 거쳐요.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="iphone">
+    <div class="sec-head"><h2>아이폰</h2><p>앱스토어에 없어서 SideStore로 깔아요. 처음 한 번만 맥이 필요하고, 그 뒤엔 SideStore가 7일 기한 전에 아이폰 혼자 새로 고쳐요.</p></div>
+    <div class="two">
+      <ol class="steps">
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">1</text></svg></div>
+          <div><h3>아이폰에 LocalDevVPN을 깔아요</h3><p>SideStore가 아이폰 안에서 서명할 때 쓰는 기기 안 VPN이에요. 인터넷을 다른 데로 보내지 않아요. 앱스토어에서 받아 연결을 켜 둬요.</p></div></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">2</text></svg></div>
+          <div><h3>맥에서 iloader로 SideStore를 깔아요</h3><p>아이폰을 케이블로 잇고 '신뢰'를 누른 뒤, iloader에서 Apple ID로 로그인해 SideStore를 설치해요. 짝 파일도 iloader가 넣어 줘요.</p><span class="where">iloader › Install SideStore (Stable)</span><p style="margin-top:4px"><a class="alt" href="https://docs.sidestore.io/docs/installation/install">SideStore 설치 안내 보기</a></p></div></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">3</text></svg></div>
+          <div><h3>개발자 모드를 켜요</h3><p>개발자 앱을 신뢰하고 개발자 모드를 켜요. 켜면 아이폰이 한 번 다시 시작해요.</p><span class="where">설정 › 일반 › VPN 및 기기 관리</span><br><span class="where">설정 › 개인정보 보호 및 보안 › 개발자 모드</span></div></li>
+        <li class="step wait"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">4</text></svg></div>
+          <div><h3>SideStore에 물꼬 소스를 더하고 설치해요</h3><p>LocalDevVPN을 켠 채 SideStore › 소스 › ＋에 아래 주소를 넣어요. 새 버전도 여기로 와요.</p><span class="where num">https://mulkko.d-t-it.com/sidestore.json</span><p style="margin-top:4px"><a class="alt" href="/download/ios">.ipa 파일만 받기 <span class="num">&nbsp;{{IPA_SIZE}}</span></a></p></div>
+          <span class="chip">7일 안에 저절로 새로 고침</span></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">5</text></svg></div>
+          <div><h3>물꼬를 열고 공유를 켜요</h3><p>'로컬 네트워크'를 허용하고, 첫 화면의 코드를 맥에 넣으면 끝이에요. 라이브 액티비티와 백그라운드 유지도 그대로 돼요.</p><p>그 뒤엔 LocalDevVPN을 켜 두고, 몇 주에 한 번 SideStore를 열어 남은 날짜만 봐요. 무료 Apple ID로는 SideStore를 포함해 앱 3개까지 깔려요.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="more-macs">
+    <div class="sec-head"><h2>다른 맥</h2><p>아이폰 한 대를 맥 여러 대가 같이 써요. 맥마다 코드가 따로라, 한 대만 끊거나 지울 수 있어요.</p></div>
+    <div class="two">
+      <ol class="steps">
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">1</text></svg></div>
+          <div><h3>아이폰에서 맥을 더해요</h3><p>'내 맥'이나 '잠깐 쓰는 맥'을 고르면 새 코드가 나와요. 10분 동안, 맥 한 대에만 쓸 수 있어요.</p><span class="where">물꼬 › 이 아이폰 › 이 폰의 맥 › 맥 더하기</span></div></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">2</text></svg></div>
+          <div><h3>그 맥에 물꼬를 깔고 코드를 넣어요</h3><p>맥 절의 1~3과 같아요. 이미 다른 아이폰을 쓰던 맥이면 물꼬 › 폰 관리 › 폰 더하기에 넣어요.</p></div></li>
+        <li class="step"><div class="node"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="var(--surface)" stroke="var(--flow)" stroke-width="3.5"/><text x="20" y="25.5" text-anchor="middle">3</text></svg></div>
+          <div><h3>셋까지 함께 써요</h3><p>넷째 맥은 한 대가 빠질 때까지 기다려요. 잠깐 쓰는 맥은 공유를 끄면 잊고, 출구를 바꿀 수 없어요.</p><svg class="branch" viewBox="0 0 260 118" width="260" height="118" aria-hidden="true">
+<circle cx="130" cy="16" r="13" class="bn on"/>
+<path class="bl" d="M130 29 V40 A16 16 0 0 1 114 56 H50 A16 16 0 0 0 34 72 V83"/>
+<path class="bl" d="M130 29 V83"/>
+<path class="bl" d="M130 29 V40 A16 16 0 0 0 146 56 H210 A16 16 0 0 1 226 72 V83"/>
+<circle cx="34" cy="83" r="10" class="bn on"/><circle cx="130" cy="83" r="10" class="bn on"/><circle cx="226" cy="83" r="10" class="bn"/><text x="34" y="113" class="bt">맥북</text><text x="130" y="113" class="bt">아이맥</text><text x="226" y="113" class="bt">셋째 맥</text>
+</svg></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>자주 묻는 것</h2><p>더 궁금한 것은 <a href="mailto:mulkko@d-t-it.com">mulkko@d-t-it.com</a>으로 보내 주세요. 한국어와 영어로 받아요.</p></div>
+    <div class="faq">
+      <div>
+        <details open><summary>케이블 없이도 되나요?</summary><p>돼요. 에어드롭과 같은 무선이라 맥과 아이폰 둘 다 <span class="nw">Wi-Fi</span>만 켜 두면 돼요. 어느 네트워크에 붙어 있을 필요는 없고, 블루투스도 없어도 돼요. 아이폰 제어 센터에서 <span class="nw">Wi-Fi</span>를 끄는 건 괜찮지만, 설정에서 완전히 끄면 무선도 꺼져요.</p></details>
+        
+        <details><summary>왜 앱스토어에 없나요?</summary><p>혼자 만든 무료 도구라 Apple 유료 개발자 등록 없이 내놓았어요. 맥 앱은 기한 없이 계속 열려요. 유료 계정이 생기면 공증을 받아 '그래도 열기'를 없앨게요.</p></details>
+        <details><summary>7일이 지나면 어떻게 돼요?</summary><p>보통은 SideStore가 그 전에 저절로 새로 고쳐요. 놓쳐서 물꼬가 열리지 않으면 LocalDevVPN을 켜고 SideStore에서 새로 고치면 돼요. 맥 목록과 쓴 양은 남아 있어요.</p></details>
+        <details><summary>물꼬 말고 다른 방법은요?</summary><p>요금제가 허용하면 아이폰의 개인용 핫스팟을 케이블로 쓰는 게 설치 없이 가장 오래 가요. 물꼬는 핫스팟이 막혔거나, 아이폰이 붙은 Wi-Fi를 맥에서 쓰고 싶을 때 써요.</p></details>
+      </div>
+      <div>
+        <details open><summary>케이블과 무선은 뭐가 달라요?</summary><p>케이블이 더 빠르고 안정적이에요(재 본 값 케이블 73Mbps, 무선 19Mbps). 케이블로 이으면 아이폰이 맥에서 충전되고 충전만 끌 수는 없어요. 맥 배터리로 오래 다닐 땐 케이블을 빼고 무선으로 쓰세요.</p></details>
+        <details><summary>안전한가요?</summary><p>맥마다 다른 6자리 코드로 확인한 맥만 붙어요. 맥과 아이폰 사이 내용은 따로 암호화하지 않지만 대부분의 사이트는 HTTPS라 내용이 보호돼요.</p></details>
+        <details><summary>인텔 맥에서도 되나요?</summary><p>앱은 열려요. 맥 전체 도우미는 지금 Apple 실리콘 맥에서만 깔려요.</p></details>
+        <details><summary>지우려면요?</summary><p>맥은 물꼬 메뉴 › 도우미 지우기 뒤 앱을 휴지통으로, 아이폰은 앱을 길게 눌러 지워요.</p></details>
+        <details><summary>제 사용 기록을 모으나요?</summary><p>사이트 방문 수만 쿠키 없이 세요. 맥 앱과 아이폰 앱은 아무것도 보내지 않아요. 자세한 것은 <a href="/privacy/">개인정보 처리방침</a>에 있어요.</p></details>
+      </div>
+    </div>
+    <div class="limit"><div class="cut" aria-hidden="true"><span></span></div><p><b>통신사 요금제</b> — 셀룰러를 맥에 나눠 쓰는 것은 요금제에 따라 테더링으로 볼 수 있어요. 셀룰러로 쓰기 전에 내 요금제의 테더링 조건을 확인해 주세요.</p></div>
+  </section>
+  </main>
+</div>
+<footer>
+  <div class="wrap row"><a href="/privacy/">개인정보 처리방침</a><a href="mailto:mulkko@d-t-it.com">mulkko@d-t-it.com</a><span>d-t-it · 2026</span></div>
+</footer>
+<script>
+// 첫 화면: 보일 때마다 처음부터(스크롤로 돌아오면 다시) · 단계: 화면 아래 40%에 들어오면 선을 긋는다
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var st=document.getElementById('stage');
+  if(!('IntersectionObserver' in window)){st.classList.add('go');document.querySelectorAll('.step').forEach(function(e){e.classList.add('on')});return}
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){st.classList.remove('go');void st.offsetWidth;st.classList.add('go')}
+  })},{threshold:.35}).observe(st);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40% 0px'});
+  document.querySelectorAll('.step').forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

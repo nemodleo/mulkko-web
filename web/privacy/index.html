@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<title>개인정보 처리방침 — 물꼬</title>
+<meta name="description" content="물꼬 맥 앱·아이폰 앱·설치 사이트가 다루는 정보와 다루지 않는 정보.">
+<link rel="canonical" href="https://mulkko.d-t-it.com/privacy/">
+<link rel="icon" href="/favicon.png" type="image/png">
+
+<style>
+@font-face{font-family:"Pretendard Variable";font-weight:400 700;font-display:swap;src:local("Pretendard Variable"),url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2")}
+:root{--paper:#F2F2F7;--surface:#FFFFFF;--ink:#1C1C1E;--ink-2:#48484A;--ink-3:#636366;--hair:rgba(60,60,67,.18);--flow:#0B6E6E;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--paper:#111113;--surface:#1F1F22;--ink:#F2F2F7;--ink-2:#C7C7CC;--ink-3:#98989F;--hair:rgba(235,235,245,.16);--flow:#5ED6CB;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--flow);outline-offset:4px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;height:64px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:700}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px var(--hair)}
+h1{font-size:40px;line-height:1.3;letter-spacing:-0.02em;margin:40px 0 8px}
+.date{font-size:15px;color:var(--ink-3);margin:0 0 40px}
+h2{font-size:20px;line-height:1.4;margin:48px 0 12px}
+p,li{color:var(--ink-2)}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--hair)}
+th{color:var(--ink);font-weight:600}
+td{color:var(--ink-2)}
+.tbl{overflow-x:auto;overscroll-behavior:contain}
+code{font-size:15px}
+footer{border-top:1px solid var(--hair);margin-top:88px;padding:24px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink-3)}
+footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-right:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><img src="/img/icon-64.png" alt="">물꼬</a></header>
+<main>
+<!-- servicekit:allow-copy-start -->
+<h1>개인정보 처리방침</h1>
+<p class="date">시행일 2026-12-05 · 마지막 수정 2026-12-05</p>
+
+<h2>한 문장으로</h2>
+<p>물꼬는 아이폰의 인터넷 연결을 맥에 나누는 앱이다. 계정도 자체 서버도 없고, 맥 앱과 아이폰 앱은 운영자에게 아무것도 보내지 않는다. 설치 사이트는 쿠키 없이 방문 수만 센다.</p>
+
+<h2>맥 앱과 아이폰 앱이 다루는 것</h2>
+<ul>
+<li>맥과 아이폰은 케이블(USB)이나 근처 무선(Bonjour, 에어드롭과 같은 무선)으로 서로 직접 잇는다. 맥이 여는 연결은 아이폰을 거쳐 아이폰이 붙은 Wi-Fi나 셀룰러로 나간다. 그 내용은 아이폰과 맥 사이에서만 흐르고 운영자를 거치지 않는다.</li>
+<li>맥과 아이폰 사이 연결은 맥마다 다른 6자리 연결 코드로 확인한다. 코드는 연결 위로 흐르지 않고, 각 기기 안에만 저장된다.</li>
+<li>연결된 동안 맥은 5초마다 아이폰을 거쳐 1.1.1.1과 8.8.8.8의 443번 포트에 연결만 열어 인터넷이 되는지 확인한다. 내용은 보내지 않는다.</li>
+<li>기기 안에 남는 것
+  <ul>
+  <li>맥: <code>~/Library/Application Support/mulkko</code>에 아이폰 목록·연결 코드·맥 식별자(무작위 12자리)·시스템 프록시 백업. <code>~/Library/Logs/Mulkko/mac.log</code>에 동작 기록(실패한 연결의 접속 주소가 들어갈 수 있다, 2MB씩 두 개까지 돌려 쓴다, 6자리 코드처럼 보이는 숫자는 가린다).</li>
+  <li>맥 전체 도우미를 깔았다면 <code>/var/log/mulkko-tunnel.log</code>에 터널을 켜고 끈 기록.</li>
+  <li>아이폰: 앱 안에 맥 목록·연결 코드·아이폰 식별자(무작위 12자리)·날짜별 쓴 양(바이트 수, Wi-Fi·셀룰러·맥별)·동작 기록(<code>Library/Logs/phone.log</code>, 맥과 같은 규칙).</li>
+  </ul>
+</li>
+<li>이 기록은 기기 밖으로 나가지 않는다. 맥은 앱을 지우고 위 폴더를 지우면, 아이폰은 앱을 지우면 함께 지워진다.</li>
+</ul>
+
+<h2>보내지 않는 것</h2>
+<ul>
+<li>방문한 주소·도메인, 주고받은 내용</li>
+<li>연결 코드, 기기 이름과 식별자, Wi-Fi 이름</li>
+<li>쓴 양, 위치, 연락처, 입력한 글</li>
+<li>앱 오류·사용 통계(지금 판에는 통계 기능이 없다)</li>
+</ul>
+
+<h2>권한</h2>
+<ul>
+<li>로컬 네트워크(맥·아이폰) — 근처 기기를 찾아 무선으로 잇는 데 쓴다. 처음 연결할 때 묻고, 설정에서 끌 수 있다.</li>
+<li>알림(맥·아이폰) — 연결이 끊기거나 셀룰러 한도에 닿았을 때 알린다. 거절해도 앱 안에는 보인다.</li>
+<li>백그라운드 오디오(아이폰) — 화면이 꺼져도 공유가 이어지게 소리 없는 재생을 켠다. 고르는 설정이다.</li>
+<li>관리자 암호(맥, 맥 전체 도우미를 깔 때만) — 시스템 경로를 바꾸는 도우미를 깔기 위해서다. 암호는 macOS가 받고 물꼬는 보지 않는다.</li>
+</ul>
+
+<h2>설치 사이트</h2>
+<p>이 사이트(mulkko.d-t-it.com)는 계정·입력 칸·쿠키가 없다. 사이트를 열면 아래 곳으로 요청이 간다. 여느 웹 요청처럼 받는 곳은 접속 IP 주소와 브라우저 정보를 볼 수 있다.</p>
+<div class="tbl"><table>
+<tr><th>받는 곳</th><th>무엇을 위해</th><th>나라</th></tr>
+<tr><td>Cloudflare — 사이트 호스팅</td><td>쪽을 보내고 남용을 막는 기록을 남긴다</td><td>미국 등 — 가까운 곳에서 전송</td></tr>
+<tr><td>Cloudflare Web Analytics</td><td>쿠키 없는 방문 수(쪽 주소·나라·브라우저 종류). 개인을 알아보는 식별자는 쓰지 않는다</td><td>미국</td></tr>
+<tr><td>jsDelivr — 본문 글꼴 Pretendard</td><td>글꼴 파일 전송</td><td>여러 나라 — 가까운 곳에서 전송</td></tr>
+<tr><td>Google Fonts — 제목 글꼴 IBM Plex Sans KR</td><td>글꼴 파일 전송</td><td>미국</td></tr>
+<tr><td>GitHub — 설치 파일(DMG·.ipa) 내려받기</td><td>내려받기를 누르면 GitHub 릴리스로 넘어가 파일을 받는다</td><td>미국</td></tr>
+</table></div>
+<p>SideStore 설치 안내 링크를 누르면 그 사이트의 방침을 따른다.</p>
+
+<h2>아동</h2>
+<p>물꼬는 아동을 포함해 누구의 정보도 알면서 모으지 않는다.</p>
+
+<h2>변경</h2>
+<p>방침이 바뀌면 위 날짜가 바뀌고 이 쪽에 새 판을 올린다. 앱이 보내는 것이 생기면(예: 새 버전 확인, 선택적 통계) 그 기능을 내놓기 전에 이 쪽을 먼저 고친다.</p>
+
+<h2>문의</h2>
+<p>궁금한 것과 삭제 요청은 <a href="mailto:mulkko@d-t-it.com">mulkko@d-t-it.com</a>으로 보낸다(한국어·영어). 운영자가 따로 가진 개인정보는 이 메일로 받은 글뿐이고, 답한 뒤 요청하면 지운다.</p>
+<p>개인정보 보호책임자: 물꼬 운영자, mulkko@d-t-it.com</p>
+<!-- servicekit:allow-copy-end -->
+</main>
+<footer><a href="/">물꼬</a><a href="mailto:mulkko@d-t-it.com">mulkko@d-t-it.com</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.DS_Store
+.dev.vars
+# 설치 파일은 GitHub 릴리스 자산으로 — 저장소에 넣지 않는다
+*.dmg
+*.ipa
+web/download/

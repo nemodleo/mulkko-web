@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "date": "2026-12-05",
+  "min_macos": "14.0",
+  "min_ios": "17.0",
+  "min_macos_raised": false,
+  "dmg": {
+    "file": "Mulkko-0.1.dmg",
+    "size": 8887820,
+    "sha256": "1fccb731b5081435fc8c4b28b2e28f1220e9e01a58b9e97f22fc8ab1fd003f36"
+  },
+  "ipa": {
+    "file": "Mulkko-0.1.ipa",
+    "size": 1731499,
+    "sha256": "63dd72d266ed8ea8133cde900821c3d37e1870faf04cd9e71076eb33b34e4a0a"
+  },
+  "notes": ""
+}

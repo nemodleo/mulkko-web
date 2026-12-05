@@ -1,0 +1,13 @@
+# 쪽(HTML)은 기본값(max-age=0, ETag로 304) 그대로 — 배포가 바로 보이게.
+/img/*
+  Cache-Control: public, max-age=86400
+/download/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+/*.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
