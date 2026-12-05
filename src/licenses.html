@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<title>라이선스 — 물꼬</title>
+<meta name="description" content="물꼬 앱 이용 조건, 사이트 코드 라이선스, 함께 든 tun2socks 등 제3자 소프트웨어 고지.">
+<link rel="canonical" href="https://mulkko.d-t-it.com/licenses/">
+<link rel="icon" href="/favicon.png" type="image/png">
+{{ANALYTICS}}
+<style>
+@font-face{font-family:"Pretendard Variable";font-weight:400 700;font-display:swap;src:local("Pretendard Variable"),url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2")}
+:root{--paper:#F2F2F7;--surface:#FFFFFF;--ink:#1C1C1E;--ink-2:#48484A;--ink-3:#636366;--hair:rgba(60,60,67,.18);--flow:#0B6E6E;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--paper:#111113;--surface:#1F1F22;--ink:#F2F2F7;--ink-2:#C7C7CC;--ink-3:#98989F;--hair:rgba(235,235,245,.16);--flow:#5ED6CB;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--flow);outline-offset:4px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;height:64px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:700}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px var(--hair)}
+h1{font-size:40px;line-height:1.3;letter-spacing:-0.02em;margin:40px 0 8px}
+.date{font-size:15px;color:var(--ink-3);margin:0 0 40px}
+h2{font-size:20px;line-height:1.4;margin:48px 0 12px}
+p,li{color:var(--ink-2)}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--hair)}
+th{color:var(--ink);font-weight:600}
+td{color:var(--ink-2)}
+.tbl{overflow-x:auto;overscroll-behavior:contain}
+.tbl table{min-width:720px}
+code{font-size:15px}
+footer{border-top:1px solid var(--hair);margin-top:88px;padding:24px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink-3)}
+footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-right:24px}
+pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair);border-radius:12px;padding:16px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><img src="/img/icon-64.png" alt="">물꼬</a></header>
+<main>
+<!-- servicekit:allow-copy-start -->
+<h1>라이선스</h1>
+<p class="date">물꼬 {{VERSION}} 기준</p>
+<h2>물꼬 앱(맥·아이폰)</h2>
+<p>누구나 무료로 쓸 수 있고, 받은 파일을 고치지 않은 채 건넬 수 있다. 소스는 공개하지 않는다. DMG 안 LICENSE.txt와 같은 글이다.</p>
+<pre>{{APP_TERMS}}</pre>
+<h2>이 사이트의 코드</h2>
+<p>사이트 코드는 MIT 라이선스로 <a href="https://github.com/nemodleo/mulkko-web">github.com/nemodleo/mulkko-web</a>에 공개한다. 앱 화면 캡처와 아이콘은 위 앱 이용 조건을 따른다.</p>
+<h2>제3자 소프트웨어</h2>
+<p>맥 전체 도우미에 tun2socks(MIT)를 고치지 않고 넣었다. 그 안에 링크된 모듈과 글꼴까지, DMG 안 THIRD-PARTY-NOTICES.txt와 같은 글이다.</p>
+<pre>{{NOTICES}}</pre>
+<!-- servicekit:allow-copy-end -->
+</main>
+<footer><a href="/">물꼬</a><a href="/privacy/">개인정보 처리방침</a><a href="mailto:mulkko@d-t-it.com">mulkko@d-t-it.com</a></footer>
+</div>
+</body>
+</html>

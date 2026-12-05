@@ -6,7 +6,7 @@ release.json 은 앱 저장소의 `make release` 가 쓴다(버전·파일 이�
           web/version.json(맥 앱 새 버전 확인 피드) · web/sidestore.json(SideStore·AltStore 소스)
 방문 통계: 환경 값 CF_BEACON_TOKEN(Cloudflare Web Analytics, 쿠키 없음)이 있을 때만 비컨을 넣는다. 비면 아무것도 넣지 않는다.
 """
-import datetime, json, os, pathlib, sys
+import datetime, html, json, os, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, WEB = ROOT / "src", ROOT / "web"
@@ -60,12 +60,18 @@ def main():
     render("index.html", "index.html")
     render("privacy.html", "privacy/index.html")
     render("404.html", "404.html")
+    # 라이선스 쪽: licenses/ 의 글(앱 저장소 make release 가 맞춰 넣음)을 그대로
+    lic = ROOT / "licenses"
+    vals["{{APP_TERMS}}"] = html.escape((lic / "APP-TERMS.txt").read_text().strip())
+    vals["{{NOTICES}}"] = html.escape((lic / "THIRD-PARTY-NOTICES.txt").read_text().strip())
+    render("licenses.html", "licenses/index.html")
 
     today = r["date"]
     (WEB / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f'  <url><loc>{HOST}/</loc><lastmod>{today}</lastmod></url>\n'
-        f'  <url><loc>{HOST}/privacy/</loc><lastmod>{PRIVACY_DATE}</lastmod></url>\n</urlset>\n')
+        f'  <url><loc>{HOST}/privacy/</loc><lastmod>{PRIVACY_DATE}</lastmod></url>\n'
+        f'  <url><loc>{HOST}/licenses/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
     (WEB / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\n")
 
     # 맥 앱 새 버전 확인 피드(servicekit release 모듈 형식). 앱에 확인 기능을 붙이기 전에도 미리 둔다.

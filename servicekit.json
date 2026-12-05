@@ -67,9 +67,13 @@
     },
     "privacy": {
       "files": [
-        "src/privacy.html"
+        "src/privacy.html",
+        "src/licenses.html",
+        "licenses/THIRD-PARTY-NOTICES.txt",
+        "licenses/APP-TERMS.txt",
+        "LICENSE"
       ],
-      "adapted": "한국어 한 판, 공적인 글이라 -다체. 앱 저장소엔 PRIVACY.md를 두지 않고 이 쪽을 가리킨다(두 벌이 어긋나지 않게). 앱은 아무것도 보내지 않음 — 오류·사용 통계·새 버전 확인 절은 그 기능을 붙일 때 더한다",
+      "adapted": "한국어 한 판, 공적인 글이라 -다체. 앱 저장소엔 PRIVACY.md를 두지 않고 이 쪽을 가리킨다(두 벌이 어긋나지 않게). 앱은 아무것도 보내지 않음 — 오류·사용 통계·새 버전 확인 절은 그 기능을 붙일 때 더한다 라이선스·제3자 고지는 /licenses/(앱 저장소 make release가 licenses/ 글을 맞춰 넣음). 사이트 코드는 MIT(LICENSE), 앱은 이용 조건(APP-TERMS).",
       "skipped": [
         {
           "part": "선택적 오류·사용 통계 절·새 버전 확인 절",

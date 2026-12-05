@@ -1,0 +1,17 @@
+물꼬(Mulkko) 이용 조건 · Terms of use
+
+Copyright (c) 2026 d-t-it (mulkko@d-t-it.com)
+
+한국어
+- 물꼬 맥 앱·아이폰 앱(이 배포 파일)은 누구나 무료로 설치해 쓸 수 있다. 개인·업무 용도 모두 된다.
+- 받은 DMG·.ipa 파일을 고치지 않은 채로, 값을 받지 않고 다른 사람에게 건넬 수 있다. 내려받는 곳은 https://mulkko.d-t-it.com/ 을 알려 주길 바란다.
+- 소스 코드는 공개하지 않는다. 앱을 고치거나 고친 판을 배포하는 권리는 주지 않는다.
+- 물꼬는 "있는 그대로" 제공되며 어떤 보증도 하지 않는다. 쓰다가 생긴 손해(인터넷 끊김·데이터 요금·통신사 약관 문제 포함)에 대해 만든 사람은 책임지지 않는다. 셀룰러로 나눠 쓰기 전에 요금제의 테더링 조건을 확인한다.
+- 함께 들어 있는 제3자 소프트웨어(tun2socks 등)는 각자의 라이선스를 따른다 — THIRD-PARTY-NOTICES.txt.
+
+English
+- The Mulkko Mac and iPhone apps (these distribution files) are free for anyone to install and use, personally or at work.
+- You may pass the unmodified DMG/.ipa files on to others free of charge. Please point people to https://mulkko.d-t-it.com/.
+- The source code is not published. No right to modify the apps or to distribute modified versions is granted.
+- Mulkko is provided "as is", without warranty of any kind. The author is not liable for any damage arising from its use, including lost connectivity, data charges or carrier terms. Check your plan's tethering terms before sharing cellular data.
+- Bundled third-party software (tun2socks and others) is under its own licenses — see THIRD-PARTY-NOTICES.txt.

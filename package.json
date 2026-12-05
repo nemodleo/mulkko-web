@@ -4,7 +4,7 @@
   "scripts": {
     "build": "python3 tools/build.py",
     "dev": "python3 tools/build.py && wrangler dev",
-    "deploy": "wrangler deploy && python3 tools/indexnow.py mulkko.d-t-it.com 0a54a02e7f4e375710e8b9b820992f4b / /privacy/"
+    "deploy": "wrangler deploy && python3 tools/indexnow.py mulkko.d-t-it.com 0a54a02e7f4e375710e8b9b820992f4b / /privacy/ /licenses/"
   },
   "devDependencies": { "wrangler": "^4.131.2" }
 }
