@@ -14,18 +14,18 @@
       "localizedDescription": "아이폰이 붙은 Wi-Fi나 셀룰러를 개인용 핫스팟 없이 케이블이나 근처 무선으로 맥에서 써요. 맥에는 물꼬 메뉴바 앱이 필요해요.",
       "iconURL": "https://mulkko.d-t-it.com/apple-touch-icon.png",
       "tintColor": "#0B6E6E",
-      "version": "0.3",
-      "versionDate": "2026-12-05",
-      "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.3/Mulkko-0.3.ipa",
-      "size": 1736719,
+      "version": "0.4",
+      "versionDate": "2026-12-26",
+      "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.4/Mulkko-0.4.ipa",
+      "size": 1736722,
       "versions": [
         {
-          "version": "0.3",
-          "date": "2026-12-05",
-          "size": 1736719,
-          "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.3/Mulkko-0.3.ipa",
+          "version": "0.4",
+          "date": "2026-12-26",
+          "size": 1736722,
+          "downloadURL": "https://github.com/nemodleo/mulkko-web/releases/download/v0.4/Mulkko-0.4.ipa",
           "minOSVersion": "17.0",
-          "localizedDescription": ""
+          "localizedDescription": "맥 전체 적용이 한동안 쓰다 보면 다시 켜지지 않던 문제를 고쳤습니다.\n\n- 폰이 잠깐 끊겨 맥 인터넷이 원래대로 돌아가는 일이 16번 쌓이면, 맥 앱을 껐다 켜기 전까지 폰으로 다시 넘어가지 못했습니다. 이제 몇 번이 쌓여도 다시 넘어갑니다.\n- 맥 앱만 바뀌었습니다. 아이폰 앱과 맥 전체 도우미는 0.3 그대로 써도 됩니다."
         }
       ],
       "appPermissions": {

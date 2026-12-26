@@ -1,18 +1,18 @@
 {
-  "version": "0.3",
-  "date": "2026-12-05",
+  "version": "0.4",
+  "date": "2026-12-26",
   "min_macos": "14.0",
   "min_ios": "17.0",
   "min_macos_raised": false,
   "dmg": {
-    "file": "Mulkko-0.3.dmg",
-    "size": 14019894,
-    "sha256": "33124bc2372b87270ad06b3c7a2ba8ea2f5bc8d73f87875d16c83d9f877df521"
+    "file": "Mulkko-0.4.dmg",
+    "size": 14020035,
+    "sha256": "86434b60cc70c909ed9a4b70a873b9b1f6ab1da4d3df6928cc6db02458ae8bf0"
   },
   "ipa": {
-    "file": "Mulkko-0.3.ipa",
-    "size": 1736719,
-    "sha256": "da3310175c24efa1302da92d6df6e3458b45311ad1cfeaa2d49f634b185d6f14"
+    "file": "Mulkko-0.4.ipa",
+    "size": 1736722,
+    "sha256": "23cba51364c8e083c813d9579de80473df360f946510ed9896e6fba02832987d"
   },
-  "notes": ""
+  "notes": "맥 전체 적용이 한동안 쓰다 보면 다시 켜지지 않던 문제를 고쳤습니다.\n\n- 폰이 잠깐 끊겨 맥 인터넷이 원래대로 돌아가는 일이 16번 쌓이면, 맥 앱을 껐다 켜기 전까지 폰으로 다시 넘어가지 못했습니다. 이제 몇 번이 쌓여도 다시 넘어갑니다.\n- 맥 앱만 바뀌었습니다. 아이폰 앱과 맥 전체 도우미는 0.3 그대로 써도 됩니다."
 }
